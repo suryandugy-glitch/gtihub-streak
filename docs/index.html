@@ -6,158 +6,287 @@
 <title>Streak Bot</title>
 <style>
   :root {
-    --bg1: #fdf2f8; --bg2: #eef2ff; --card: #ffffffcc; --ink: #2b2540; --muted: #7a7494;
-    --line: #ece8f7; --accent: #7c5cff; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
-    --l0: #ede9f6; --l1: #c7f0d4; --l2: #86e0a3; --l3: #3fc96f; --l4: #16a34a;
-    --shadow: 0 8px 30px #7c5cff1a;
+    --ink: #2b2540; --muted: #8a84a3; --accent: #7c5cff;
+    --win: #ffffffd9; --side: #f6f2ffcc; --line: #ece7f7; --bar: #ffffffb3;
+    --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+    --l0: #eee9f8; --l1: #c7f0d4; --l2: #86e0a3; --l3: #3fc96f; --l4: #16a34a;
+    --t1: #ffe3ef; --t2: #e3f6ff; --t3: #fff1d6; --t4: #e9e3ff;
+    --shadow: 0 24px 60px #5b3fd333, 0 2px 8px #0001;
+    --wall: radial-gradient(900px 600px at 15% 10%, #ffd6e8 0, transparent 60%),
+            radial-gradient(800px 600px at 90% 20%, #cfe3ff 0, transparent 60%),
+            radial-gradient(900px 700px at 50% 100%, #e2d4ff 0, transparent 60%),
+            linear-gradient(160deg, #fff1f7, #eef0ff);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg1: #1a1530; --bg2: #101a33; --card: #241d3fcc; --ink: #f1eeff; --muted: #a49cc7;
-      --line: #36305a; --accent: #a78bfa; --l0: #2e2750; --l1: #1d4a35; --l2: #1f7a4a;
-      --l3: #25a65e; --l4: #4ade80; --shadow: 0 8px 30px #0006;
+      --ink: #f3f0ff; --muted: #a8a1c9; --accent: #a78bfa;
+      --win: #241d40d9; --side: #1d1736cc; --line: #3a3361; --bar: #1a1430b3;
+      --l0: #322a57; --l1: #1d4a35; --l2: #1f7a4a; --l3: #25a65e; --l4: #4ade80;
+      --t1: #4a2540; --t2: #1f3a52; --t3: #4a3a1f; --t4: #34296b;
+      --shadow: 0 24px 60px #0008, 0 2px 8px #0004;
+      --wall: radial-gradient(900px 600px at 15% 10%, #5b2a6e 0, transparent 60%),
+              radial-gradient(800px 600px at 90% 20%, #1f3b78 0, transparent 60%),
+              radial-gradient(900px 700px at 50% 100%, #3b2a7a 0, transparent 60%),
+              linear-gradient(160deg, #150f2b, #0f1630);
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0; min-height: 100vh; color: var(--ink);
-    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: radial-gradient(1200px 600px at 10% -10%, var(--bg1), transparent),
-                linear-gradient(160deg, var(--bg1), var(--bg2));
-    background-attachment: fixed;
+    margin: 0; min-height: 100vh; color: var(--ink); background: var(--wall); background-attachment: fixed;
+    background-color: #f3effd;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", ui-rounded, "Nunito", system-ui, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 60px; }
-  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .bot { width: 76px; height: 76px; flex: none; animation: bob 3s ease-in-out infinite; }
+
+  /* menu bar */
+  .menubar {
+    position: fixed; inset: 0 0 auto 0; height: 30px; z-index: 20; display: flex; align-items: center;
+    gap: 16px; padding: 0 14px; font-size: 13px; background: var(--bar); border-bottom: 1px solid #ffffff22;
+    backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  }
+  .menubar b { font-weight: 700; }
+  .menubar .m { opacity: .75; }
+  .menubar .sp { flex: 1; }
+  .menubar .st { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .ok .dot { background: var(--ok); animation: pulse 1.8s infinite; }
+  .warn .dot { background: var(--warn); } .bad .dot { background: var(--bad); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 #22c55e88; } 100% { box-shadow: 0 0 0 9px #22c55e00; } }
+  @media (max-width: 640px) { .menubar .m { display: none; } }
+
+  /* window */
+  .desk { padding: 56px 14px 130px; }
+  .window {
+    max-width: 920px; margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--win);
+    border: 1px solid #ffffff55; box-shadow: var(--shadow);
+    backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  }
+  .titlebar {
+    display: flex; align-items: center; height: 44px; padding: 0 14px; position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .lights { display: flex; gap: 8px; }
+  .lights i { width: 13px; height: 13px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px #0002; }
+  .lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 14px; pointer-events: none; }
+  .body { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 560px; }
+  @media (max-width: 760px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .side nav, .side h3 { display: none; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+
+  /* sidebar */
+  .side { background: var(--side); border-right: 1px solid var(--line); padding: 18px 14px; }
+  .mascot { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .bot { width: 92px; height: 92px; animation: bob 3s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-5px); } }
-  h1 { margin: 0; font-size: 1.7rem; letter-spacing: -.02em; }
-  .sub { color: var(--muted); font-size: .95rem; margin-top: 2px; }
-  .pill {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px; border-radius: 999px; background: var(--card);
-    border: 1px solid var(--line); box-shadow: var(--shadow); font-weight: 700; font-size: .9rem;
+  .eye { transform-origin: center; transform-box: fill-box; animation: blink 5s infinite; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  .bubble {
+    margin-top: 10px; background: var(--t4); border-radius: 14px; padding: 9px 11px; font-size: 13px;
+    line-height: 1.35; position: relative;
   }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
-  .pill.ok .dot { background: var(--ok); animation: pulse 1.8s infinite; }
-  .pill.warn .dot { background: var(--warn); }
-  .pill.bad .dot { background: var(--bad); }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 #22c55e88; } 100% { box-shadow: 0 0 0 12px #22c55e00; } }
-  .grid { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-    padding: 16px 18px; box-shadow: var(--shadow); backdrop-filter: blur(6px);
+  .bubble:before {
+    content: ""; position: absolute; top: -6px; left: 50%; margin-left: -6px; width: 12px; height: 12px;
+    background: var(--t4); transform: rotate(45deg); border-radius: 3px;
   }
-  .stat .n { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; }
-  .stat .l { color: var(--muted); font-size: .85rem; margin-top: 2px; }
-  h2 { margin: 0 0 12px; font-size: 1.05rem; }
-  .wide { margin-top: 14px; }
+  .side h3 { margin: 18px 6px 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .side nav a {
+    display: flex; gap: 9px; align-items: center; padding: 7px 9px; border-radius: 8px; color: var(--ink);
+    text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .side nav a:hover { background: var(--t4); }
+
+  /* content */
+  .main { padding: 20px; min-width: 0; }
+  @media (max-width: 460px) { .main { padding: 14px; } }
+  .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .head h1 { margin: 0; font-size: 1.55rem; letter-spacing: -.02em; }
+  .head .sub { color: var(--muted); font-size: .9rem; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { border-radius: 18px; padding: 14px 15px; }
+  .tile:nth-child(1) { background: var(--t1); } .tile:nth-child(2) { background: var(--t2); }
+  .tile:nth-child(3) { background: var(--t3); } .tile:nth-child(4) { background: var(--t4); }
+  .tile .e { font-size: 1.2rem; }
+  .tile .n { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin-top: 4px; }
+  .tile .l { color: var(--muted); font-size: .8rem; margin-top: 2px; font-weight: 600; }
+  section.card { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; scroll-margin-top: 60px; }
+  section.card h2 { margin: 0 0 12px; font-size: 1rem; display: flex; gap: 8px; align-items: center; }
   .heat { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
   .col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; flex: 1; min-width: 13px; }
   .cell { width: 100%; aspect-ratio: 1; border-radius: 4px; background: var(--l0); }
   .cell.l1 { background: var(--l1); } .cell.l2 { background: var(--l2); }
   .cell.l3 { background: var(--l3); } .cell.l4 { background: var(--l4); }
   .cell.future { opacity: .25; }
-  .legend { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: .8rem; margin-top: 10px; }
+  .legend { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: .78rem; margin-top: 10px; }
   .legend .cell { width: 12px; height: 12px; aspect-ratio: auto; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li.note { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  li.note { display: flex; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
   li.note:last-child { border-bottom: 0; }
-  li.note .d { color: var(--muted); font-size: .8rem; min-width: 76px; font-variant-numeric: tabular-nums; }
-  li.note a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  li.note .ic { width: 26px; height: 26px; border-radius: 7px; background: var(--t3); display: grid; place-items: center; font-size: 14px; flex: none; }
+  li.note .d { color: var(--muted); font-size: .78rem; min-width: 74px; font-variant-numeric: tabular-nums; }
+  li.note a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
   li.note a:hover { color: var(--accent); }
   .slots { display: flex; gap: 10px; flex-wrap: wrap; }
-  .slot { padding: 8px 12px; border-radius: 14px; background: var(--l0); font-size: .85rem; font-weight: 700; }
-  .slot small { display: block; color: var(--muted); font-weight: 500; }
-  .empty { color: var(--muted); font-size: .9rem; }
-  footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: .82rem; line-height: 1.6; }
-  footer a { color: var(--accent); }
+  .slot { padding: 9px 13px; border-radius: 14px; background: var(--t2); font-size: .85rem; font-weight: 800; }
+  .slot small { display: block; color: var(--muted); font-weight: 600; }
+  .foot { margin-top: 18px; text-align: center; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+
+  /* dock */
+  .dock {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 20; display: flex; gap: 10px;
+    padding: 8px 12px; border-radius: 22px; background: var(--bar); border: 1px solid #ffffff44;
+    backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow: 0 10px 30px #0003; align-items: flex-end;
+  }
+  .app {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px;
+    text-decoration: none; position: relative; transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+    box-shadow: 0 3px 8px #0003, inset 0 1px 0 #ffffff66; transform-origin: bottom center;
+  }
+  .app:hover { transform: scale(1.35) translateY(-6px); }
+  .app:nth-child(1) { background: linear-gradient(160deg, #ffb3d6, #ff7ab6); }
+  .app:nth-child(2) { background: linear-gradient(160deg, #a5e8ff, #5bb8ff); }
+  .app:nth-child(3) { background: linear-gradient(160deg, #ffe29a, #ffb347); }
+  .app:nth-child(4) { background: linear-gradient(160deg, #c4b5ff, #7c5cff); }
+  .app:nth-child(5) { background: linear-gradient(160deg, #b6f2c9, #3fc96f); }
+  .app span {
+    position: absolute; bottom: 78px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px;
+    font-weight: 700; color: var(--ink); background: var(--bar); border: 1px solid var(--line); padding: 3px 9px;
+    border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .15s; backdrop-filter: blur(12px);
+  }
+  .app:hover span { opacity: 1; }
+  @media (max-width: 460px) { .app { width: 44px; height: 44px; font-size: 22px; } .dock { gap: 7px; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <svg class="bot" viewBox="0 0 96 96" aria-hidden="true">
-      <line x1="48" y1="10" x2="48" y2="22" stroke="#7c5cff" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="48" cy="9" r="5" fill="#ff7ab6"/>
-      <rect x="14" y="22" width="68" height="52" rx="22" fill="#7c5cff"/>
-      <rect x="22" y="30" width="52" height="36" rx="16" fill="#fff"/>
-      <circle cx="38" cy="48" r="6" fill="#2b2540"/><circle cx="58" cy="48" r="6" fill="#2b2540"/>
-      <circle cx="40" cy="46" r="2" fill="#fff"/><circle cx="60" cy="46" r="2" fill="#fff"/>
-      <path d="M40 58 Q48 64 56 58" stroke="#ff7ab6" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="28" cy="58" r="4" fill="#ffb3d6" opacity=".7"/><circle cx="68" cy="58" r="4" fill="#ffb3d6" opacity=".7"/>
-      <rect x="6" y="40" width="8" height="16" rx="4" fill="#a78bfa"/><rect x="82" y="40" width="8" height="16" rx="4" fill="#a78bfa"/>
-    </svg>
-    <div>
-      <h1>Streak Bot</h1>
-      <div class="sub" id="sub">Loading…</div>
+
+<div class="menubar" id="menubar">
+  <b>🌸 Streak Bot</b>
+  <span class="m">File</span><span class="m">Edit</span><span class="m">View</span><span class="m">Window</span><span class="m">Help</span>
+  <span class="sp"></span>
+  <span class="st" id="mstatus"><span class="dot"></span><span id="mtext">Checking…</span></span>
+  <span id="clock"></span>
+</div>
+
+<div class="desk">
+  <div class="window">
+    <div class="titlebar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">Streak Bot</div>
     </div>
-    <div class="pill" id="pill"><span class="dot"></span><span id="pilltext">Checking…</span></div>
-  </header>
+    <div class="body">
+      <aside class="side">
+        <div class="mascot">
+          <svg class="bot" viewBox="0 0 96 96" aria-hidden="true">
+            <line x1="48" y1="10" x2="48" y2="22" stroke="#7c5cff" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="48" cy="9" r="5" fill="#ff7ab6"/>
+            <rect x="14" y="22" width="68" height="52" rx="22" fill="#7c5cff"/>
+            <rect x="22" y="30" width="52" height="36" rx="16" fill="#fff"/>
+            <g class="eye"><circle cx="38" cy="48" r="6" fill="#2b2540"/><circle cx="40" cy="46" r="2" fill="#fff"/></g>
+            <g class="eye"><circle cx="58" cy="48" r="6" fill="#2b2540"/><circle cx="60" cy="46" r="2" fill="#fff"/></g>
+            <path d="M40 58 Q48 64 56 58" stroke="#ff7ab6" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="28" cy="58" r="4" fill="#ffb3d6" opacity=".7"/><circle cx="68" cy="58" r="4" fill="#ffb3d6" opacity=".7"/>
+            <rect x="6" y="40" width="8" height="16" rx="4" fill="#a78bfa"/><rect x="82" y="40" width="8" height="16" rx="4" fill="#a78bfa"/>
+          </svg>
+          <div class="bubble" id="bubble">Hi! Loading my stats…</div>
+        </div>
+        <h3>Library</h3>
+        <nav>
+          <a href="#overview">🏠 Overview</a>
+          <a href="#activity">🟩 Activity</a>
+          <a href="#notes">📝 Notes</a>
+          <a href="#schedule">⏰ Schedule</a>
+        </nav>
+      </aside>
 
-  <section class="grid">
-    <div class="card stat"><div class="n" id="streak">–</div><div class="l">day streak 🔥</div></div>
-    <div class="card stat"><div class="n" id="longest">–</div><div class="l">longest streak</div></div>
-    <div class="card stat"><div class="n" id="commits">–</div><div class="l">commits made</div></div>
-    <div class="card stat"><div class="n" id="notes">–</div><div class="l">notes written 📝</div></div>
-  </section>
+      <main class="main" id="overview">
+        <div class="head"><h1>Overview</h1><span class="sub" id="sub">Loading…</span></div>
+        <div class="tiles">
+          <div class="tile"><div class="e">🔥</div><div class="n" id="streak">–</div><div class="l">day streak</div></div>
+          <div class="tile"><div class="e">🏆</div><div class="n" id="longest">–</div><div class="l">longest streak</div></div>
+          <div class="tile"><div class="e">✨</div><div class="n" id="commits">–</div><div class="l">commits made</div></div>
+          <div class="tile"><div class="e">📒</div><div class="n" id="notecount">–</div><div class="l">notes written</div></div>
+        </div>
 
-  <section class="card wide">
-    <h2>Activity</h2>
-    <div class="heat" id="heat"></div>
-    <div class="legend">Less
-      <span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span>
-      More</div>
-  </section>
+        <section class="card" id="activity">
+          <h2>🟩 Activity</h2>
+          <div class="heat" id="heat"></div>
+          <div class="legend">Less
+            <span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span>
+            More</div>
+        </section>
 
-  <section class="card wide">
-    <h2>Latest notes</h2>
-    <ul id="recent"><li class="empty">Nothing yet.</li></ul>
-  </section>
+        <section class="card" id="notes">
+          <h2>📝 Latest notes</h2>
+          <ul id="recent"><li class="note"><span class="d">–</span>Nothing yet.</li></ul>
+        </section>
 
-  <section class="card wide">
-    <h2>Daily schedule (IST)</h2>
-    <div class="slots">
-      <div class="slot">8:47 AM<small>maybe</small></div>
-      <div class="slot">2:13 PM<small>maybe</small></div>
-      <div class="slot">7:41 PM<small>maybe</small></div>
-      <div class="slot">9:37 PM<small>if none yet</small></div>
+        <section class="card" id="schedule">
+          <h2>⏰ Daily schedule (IST)</h2>
+          <div class="slots">
+            <div class="slot">8:47 AM<small>maybe</small></div>
+            <div class="slot">2:13 PM<small>maybe</small></div>
+            <div class="slot">7:41 PM<small>maybe</small></div>
+            <div class="slot">9:37 PM<small>if none yet</small></div>
+          </div>
+        </section>
+
+        <div class="foot">Made by a tiny automation, so the streak stays warm. It does not represent real coding work. 🌱<br><span id="updated"></span></div>
+      </main>
     </div>
-  </section>
+  </div>
+</div>
 
-  <footer>
-    Made by a tiny automation, so the streak stays warm. It does not represent real coding work. 🌱<br>
-    <span id="updated"></span>
-  </footer>
-</main>
+<nav class="dock" aria-label="Shortcuts">
+  <a class="app" href="https://github.com/suryandugy-glitch/gtihub-streak">📁<span>Repo</span></a>
+  <a class="app" href="https://github.com/suryandugy-glitch/gtihub-streak/actions">⚙️<span>Actions</span></a>
+  <a class="app" href="https://github.com/suryandugy-glitch/gtihub-streak/tree/main/notes">📝<span>Notes</span></a>
+  <a class="app" href="https://github.com/suryandugy-glitch/gtihub-streak#readme">📖<span>README</span></a>
+  <a class="app" href="https://github.com/suryandugy-glitch">🤖<span>Profile</span></a>
+</nav>
 
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
   function ymd(d) { return d.toISOString().slice(0, 10); }
   function addDays(d, n) { var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
-
   function level(n) { return n <= 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n === 3 ? 3 : 4; }
+
+  function tick() {
+    try {
+      var now = new Date();
+      var t = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", hour: "numeric", minute: "2-digit" }).format(now);
+      $("clock").textContent = t;
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, 30000);
 
   function render(d) {
     $("streak").textContent = d.streak;
     $("longest").textContent = d.longest;
     $("commits").textContent = d.total_commits;
-    $("notes").textContent = d.total_notes;
+    $("notecount").textContent = d.total_notes;
 
-    // Status pill from how recent the last commit is.
-    var pill = $("pill"), text = $("pilltext"), sub = $("sub");
+    var sub = $("sub"), cls = "warn", label = "Waiting for first run", bubble = "Hi! I'm getting ready for my first run. 🌱";
     if (d.last_commit) {
       var hours = (Date.now() - new Date(d.last_commit).getTime()) / 36e5;
-      var cls = hours < 30 ? "ok" : hours < 54 ? "warn" : "bad";
-      pill.className = "pill " + cls;
-      text.textContent = cls === "ok" ? "Bot is working" : cls === "warn" ? "Taking a nap?" : "Needs a look";
+      cls = hours < 30 ? "ok" : hours < 54 ? "warn" : "bad";
+      label = cls === "ok" ? "Bot is working" : cls === "warn" ? "Taking a nap?" : "Needs a look";
       var ago = hours < 1 ? "just now" : hours < 48 ? Math.round(hours) + "h ago" : Math.round(hours / 24) + "d ago";
       sub.textContent = "Last commit " + ago + " · " + d.last_commit.replace("T", " ").slice(0, 16) + " IST";
-    } else {
-      pill.className = "pill warn"; text.textContent = "Waiting for first run";
-      sub.textContent = "No commits recorded yet";
-    }
+      bubble = cls === "ok"
+        ? "I've made " + d.total_commits + " commit" + (d.total_commits === 1 ? "" : "s") + " for you, and your streak is " + d.streak + "! 💜"
+        : cls === "warn" ? "I haven't committed in a while… checking in soon! 💤"
+        : "Something might be stuck. Please check the Actions tab. 🛠️";
+    } else { sub.textContent = "No commits recorded yet"; }
+    $("menubar").className = "menubar " + cls;
+    $("mtext").textContent = label;
+    $("bubble").textContent = bubble;
 
     // Heatmap: last 40 weeks, columns are weeks (Sunday first).
     var today = new Date(d.today + "T00:00:00Z");
@@ -177,17 +306,17 @@
     }
     heat.scrollLeft = heat.scrollWidth;
 
-    // Latest notes.
     var ul = $("recent");
     if (d.recent && d.recent.length) {
       ul.innerHTML = "";
       d.recent.forEach(function (n) {
         var li = document.createElement("li"); li.className = "note";
+        var ic = document.createElement("span"); ic.className = "ic"; ic.textContent = "📄";
+        var dt = document.createElement("span"); dt.className = "d"; dt.textContent = n.date;
         var a = document.createElement("a");
         a.textContent = n.title;
         a.href = "https://github.com/suryandugy-glitch/gtihub-streak/blob/main/" + n.file;
-        var dt = document.createElement("span"); dt.className = "d"; dt.textContent = n.date;
-        li.appendChild(dt); li.appendChild(a); ul.appendChild(li);
+        li.appendChild(ic); li.appendChild(dt); li.appendChild(a); ul.appendChild(li);
       });
     }
     $("updated").textContent = "Data updated " + d.generated.replace("T", " ").slice(0, 16) + " IST";
@@ -198,7 +327,8 @@
     .then(render)
     .catch(function () {
       $("sub").textContent = "Could not load data.json (open this page from GitHub Pages).";
-      $("pilltext").textContent = "No data";
+      $("mtext").textContent = "No data";
+      $("bubble").textContent = "I can't find my data file. 🙈";
     });
 })();
 </script>
