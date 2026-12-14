@@ -3,12 +3,13 @@ name: Daily streak commit
 on:
   schedule:
     # GitHub Actions cron runs in UTC. IST = UTC+05:30. Four slots per day, all
-    # inside the same IST date. Each slot randomly decides whether to commit
+    # inside the same IST date (and the same UTC date, which is what GitHub's
+    # contribution graph uses). Each slot randomly decides whether to commit
     # (1-3 commits/day); the last slot guarantees at least one.
     - cron: "17 3 * * *"   # ~08:47 IST
     - cron: "43 8 * * *"   # ~14:13 IST
     - cron: "11 14 * * *"  # ~19:41 IST
-    - cron: "27 17 * * *"  # ~22:57 IST (safety net: commits only if none yet today)
+    - cron: "7 16 * * *"   # ~21:37 IST (safety net: commits only if none yet today)
   # Manual run from the Actions tab (always commits).
   workflow_dispatch:
   # Runs once automatically when this file is first uploaded or edited.
@@ -17,24 +18,31 @@ on:
       - ".github/workflows/daily-commit.yml"
 
 permissions:
-  contents: write
+  contents: write   # push the daily commit
+  actions: write    # re-enable this workflow each run (keeps the schedule alive)
+
+# Never run two copies at once, so pushes cannot collide.
+concurrency:
+  group: daily-streak
+  cancel-in-progress: false
 
 jobs:
   streak:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Small random delay (varies the exact minute)
-        run: sleep $((RANDOM % 900))
+        run: sleep $((RANDOM % 600))
 
       - name: Generate note (decides whether to commit this slot)
         id: gen
         env:
-          # Optional secret. Without it a plain fallback note is used.
+          # Optional secret. Without it the built-in tip library is used.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/ai_daily.py
@@ -52,6 +60,7 @@ jobs:
           if [ -n "$CUSTOM_EMAIL" ]; then
             EMAIL="$CUSTOM_EMAIL"
           else
+            # Your GitHub no-reply email is always linked to your account.
             ID="$(gh api "users/${OWNER}" --jq .id)"
             EMAIL="${ID}+${OWNER}@users.noreply.github.com"
           fi
@@ -64,6 +73,22 @@ jobs:
           git add streak.log notes/
           git commit -F .commit_msg
 
-      - name: Push to default branch
+      - name: Push to default branch (with retries)
         if: steps.gen.outputs.commit == 'true'
-        run: git push origin HEAD
+        run: |
+          for i in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push attempt $i failed, retrying..."
+            sleep 10
+          done
+          exit 1
+
+      - name: Keep the schedule alive (best effort)
+        # GitHub disables scheduled workflows after 60 days without repository
+        # activity. Re-enabling the workflow each run helps prevent that.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/daily-commit.yml/enable"

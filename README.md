@@ -1,100 +1,92 @@
 # github-streak
 
-A tiny, dependency-free GitHub Actions automation that commits once every day,
-authored by **you** (not `github-actions[bot]`), so your contribution graph
-stays green. Each day Claude writes a short "Today I Learned" note into
-`notes/`, and a timestamp line is added to `streak.log`.
+![Daily streak commit](https://github.com/suryandugy-glitch/gtihub-streak/actions/workflows/daily-commit.yml/badge.svg)
 
-> **Honest note:** this keeps the streak green but does not represent real
+A small GitHub Actions automation that commits a short "Today I Learned" note
+every day, authored by **you** (not `github-actions[bot]`), so your contribution
+graph stays active. It runs on GitHub's servers, so nothing needs to be open or
+switched on.
+
+> **Honest note:** this keeps the streak going but does not represent real
 > coding work.
-
-## Quick start (drag and drop, no terminal)
-
-1. Unzip `github-streak.zip`.
-2. On GitHub: **+ (top right) -> New repository**. Name it `github-streak`,
-   choose Private or Public, tick **Add a README? No**, click **Create repository**.
-3. On the new empty repo page click **uploading an existing file**.
-4. Open the unzipped `github-streak` folder, select **everything inside it**
-   (including the hidden `.github` folder) and drag it into the browser.
-   - Mac: press `Cmd+Shift+.` in Finder to show hidden folders.
-   - Windows: works as-is (enable "Hidden items" in View if `.github` is not shown).
-5. Click **Commit changes**.
-
-That's it. Uploading the workflow file triggers one run automatically. Open the
-**Actions** tab to watch it, then check the repo for a new `notes/` file and a
-commit by you. After that it runs every day at 5:30 PM IST on its own.
-
-If `.github` will not drag in: click **Add file -> Create new file**, type
-`.github/workflows/daily-commit.yml` as the name (slashes create folders), and
-paste the contents of that file.
-
-### Optional extras
-
-- **AI notes:** add a secret `ANTHROPIC_API_KEY`
-  (Settings -> Secrets and variables -> Actions -> Secrets). Without it you
-  still get a daily commit with a fallback note.
-- **Use your own name/email:** by default commits use your GitHub username and
-  your GitHub no-reply email (`ID+USERNAME@users.noreply.github.com`), which
-  always counts toward your graph. To use something else, add repository
-  variables `GIT_NAME` and `GIT_EMAIL` (Settings -> Secrets and variables ->
-  Actions -> Variables). `GIT_EMAIL` must be verified on your account.
-- **Private repo:** turn on **Private contributions** in your profile's
-  contribution graph settings, or the squares will not show.
-
-## Run it manually
-
-Actions tab -> **Daily streak commit** -> **Run workflow**.
 
 ## How it works
 
-- Schedule: `0 12 * * *` (12:00 UTC = 5:30 PM IST) plus manual and first-upload runs.
-- `scripts/ai_daily.py` writes `notes/YYYY-MM-DD.md` and a line in `streak.log`.
-- The workflow commits `chore: daily streak YYYY-MM-DD` (IST date) to the
-  default branch and pushes. No backdating, no other branches, no forks, only
-  the official `actions/checkout` action.
+- Four time slots a day (about 8:47 AM, 2:13 PM, 7:41 PM and 9:37 PM IST), each
+  with a small random delay. Each of the first three randomly decides whether to
+  commit (up to 3 commits/day). The last slot commits only if nothing has been
+  committed yet that day, so there is always at least one.
+- Each commit adds a note in `notes/` and a line in `streak.log`, with an
+  accurate message like `docs: add TIL note on <title>`.
+- Notes come from Claude when an `ANTHROPIC_API_KEY` secret is set, otherwise
+  from the built-in tip library in `scripts/tips.py` (20 real developer tips,
+  rotated and de-duplicated). Add your own tips there.
+- Commits use your GitHub username and your GitHub no-reply email
+  (`ID+USERNAME@users.noreply.github.com`), which is always linked to your
+  account. Never backdated, always the default branch, no forks, only official
+  GitHub Actions (`actions/checkout`).
+- Each run re-enables the workflow through the API, which helps stop GitHub from
+  disabling the schedule after 60 days without activity.
+- Editing `.github/workflows/daily-commit.yml` triggers one extra run (and one
+  extra commit) by design.
+
+## Optional settings (Settings -> Secrets and variables -> Actions)
+
+- **Secret `ANTHROPIC_API_KEY`:** AI-written notes (API usage is billed
+  separately; one short note costs very little).
+- **Variables `GIT_NAME` / `GIT_EMAIL`:** use another name or email. `GIT_EMAIL`
+  must be verified on your GitHub account (Settings -> Emails).
+- **Workflow permissions:** Settings -> Actions -> General -> Workflow
+  permissions -> **Read and write permissions**.
+- **Private repo?** Turn on **Private contributions** in your profile's
+  contribution graph settings. (This repo is public by default.)
+
+## Run it manually
+
+Actions tab -> **Daily streak commit** -> **Run workflow** (always commits).
 
 ## Troubleshooting
 
 ### Commits are not appearing on the contribution graph
 
-- The commit email must be linked to your account. The default no-reply email is;
-  a custom `GIT_EMAIL` must be verified (Settings -> Emails).
-- The repo must not be a fork and the commit must be on the default branch.
+- The commit email must be linked to your account. The default no-reply email
+  is; a custom `GIT_EMAIL` must be verified.
+- The repo must not be a fork, and the commit must be on the default branch.
+- GitHub's graph uses UTC dates and can lag a few minutes.
 - For a private repo, enable **Private contributions**.
-- The graph can lag a few minutes.
 
-### Scheduled workflows disabled after 60 days of inactivity
+### A run failed
 
-GitHub disables scheduled workflows in repos with no activity for 60 days. The
-daily commit normally counts as activity, but if runs ever fail the schedule can
-still be disabled.
+Open Actions -> the run -> the **streak** job -> the step with the red cross. A
+403 on push means workflow permissions are read-only (see above); fix and use
+**Re-run all jobs**.
 
-### Re-enable a disabled workflow
+### Scheduled workflows were disabled (60 days without activity)
 
 - UI: Actions tab -> **Daily streak commit** -> **Enable workflow**.
 - CLI: `gh workflow enable "Daily streak commit"` then
   `gh workflow run "Daily streak commit"`.
 
-### Use an external cron service if the schedule stops
+### External cron as a backup trigger
 
-Trigger `workflow_dispatch` daily from a service such as cron-job.org:
+If the schedule ever stops, trigger `workflow_dispatch` daily from a service such
+as cron-job.org:
 
-- URL: `https://api.github.com/repos/OWNER/github-streak/actions/workflows/daily-commit.yml/dispatches`
+- URL: `https://api.github.com/repos/suryandugy-glitch/gtihub-streak/actions/workflows/daily-commit.yml/dispatches`
 - Method: `POST`
 - Headers: `Accept: application/vnd.github+json`,
   `Authorization: Bearer YOUR_TOKEN`, `X-GitHub-Api-Version: 2022-11-28`
-- Body: `{"ref":"main"}` (your default branch)
+- Body: `{"ref":"main"}`
 
-Create `YOUR_TOKEN` as a fine-grained personal access token limited to this
-repo with **Actions: Read and write**, and set an expiry.
+Create `YOUR_TOKEN` as a fine-grained personal access token limited to this repo
+with **Actions: Read and write**, and set an expiry.
 
 ## Files
 
 ```
-github-streak/
-├── .github/workflows/daily-commit.yml
-├── scripts/ai_daily.py
-├── streak.log
-├── README.md
-└── .gitignore
+.github/workflows/daily-commit.yml   the schedule and commit logic
+scripts/ai_daily.py                  decides whether to commit; writes the note
+scripts/tips.py                      built-in tip library (offline fallback)
+notes/                               the daily notes
+streak.log                           one line per commit
 ```

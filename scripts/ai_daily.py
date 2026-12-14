@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Daily AI note generator with human-like variation.
+"""Daily note generator with human-like variation.
 
-Called several times a day by the workflow. Each call decides whether to make a
-commit today (1-3 commits per day, at varied times, never fewer than 1 thanks to
-a late safety-net slot). When it commits, it writes a short "Today I Learned"
-note written by Claude into notes/ and prepares an accurate commit message.
+Called several times a day by the workflow. Each call decides whether to commit
+this slot (1-3 commits/day at varied times; a late safety-net slot guarantees at
+least one). When it commits, it writes a short "Today I Learned" note into
+notes/ and prepares an accurate commit message in .commit_msg.
 
-Standard library only. Needs ANTHROPIC_API_KEY (optional) for AI notes; without
-it, a plain fallback note is written.
+Note source, in order: Claude (if ANTHROPIC_API_KEY is set and works), then the
+built-in tip library in tips.py. Standard library only.
 """
 import datetime
 import glob
@@ -17,6 +17,8 @@ import random
 import urllib.request
 import zoneinfo
 
+from tips import TIPS
+
 API_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
@@ -25,7 +27,7 @@ SLOTS = {
     "17 3 * * *": 1,    # ~08:47 IST
     "43 8 * * *": 2,    # ~14:13 IST
     "11 14 * * *": 3,   # ~19:41 IST
-    "27 17 * * *": 4,   # ~22:57 IST, safety net: only commits if nothing yet today
+    "7 16 * * *": 4,    # ~21:37 IST, safety net: commits only if nothing yet today
 }
 CHANCE = {1: 0.55, 2: 0.35, 3: 0.35}
 MAX_PER_DAY = 3
@@ -50,13 +52,28 @@ TOPICS = [
 ]
 
 
-def ask_claude(topic: str, date: str) -> str:
+def recent_titles(limit: int = 25) -> list:
+    titles = []
+    for path in sorted(glob.glob("notes/*.md"))[-limit:]:
+        try:
+            with open(path, encoding="utf-8") as f:
+                first = f.readline().strip()
+            if first.startswith("# "):
+                titles.append(first[2:])
+        except OSError:
+            pass
+    return titles
+
+
+def ask_claude(topic: str, date: str, avoid: list) -> str:
     prompt = (
         f"Write a short, accurate 'Today I Learned' note (120-180 words) about {topic}. "
         "Use Markdown: a one-line title starting with '# ', a brief explanation, "
         f"and one small code or command example. Date: {date}. "
         "Do not mention that you are an AI."
     )
+    if avoid:
+        prompt += " Pick a different subject from these existing notes: " + "; ".join(avoid) + "."
     body = json.dumps(
         {"model": MODEL, "max_tokens": 600,
          "messages": [{"role": "user", "content": prompt}]}
@@ -71,7 +88,19 @@ def ask_claude(topic: str, date: str) -> str:
         },
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.load(resp)["content"][0]["text"].strip()
+        text = json.load(resp)["content"][0]["text"].strip()
+    if not text.startswith("# "):
+        raise ValueError("unexpected note format")
+    return text
+
+
+def library_note(index: int, avoid: list) -> str:
+    # Walk forward from index to find a tip whose title was not used recently.
+    for step in range(len(TIPS)):
+        title, body = TIPS[(index + step) % len(TIPS)]
+        if title not in avoid:
+            break
+    return f"# {title}\n\n{body}\n"
 
 
 def set_output(key: str, value: str) -> None:
@@ -100,15 +129,19 @@ def main() -> None:
         set_output("commit", "false")
         return
 
+    avoid = recent_titles()
     day = now.timetuple().tm_yday
     topic = TOPICS[(day * 3 + n_today * 5 + random.randint(0, 3)) % len(TOPICS)]
-    try:
-        note = ask_claude(topic, date)
-        source = "ai"
-    except Exception as exc:  # network error, missing key, rate limit, etc.
-        note = (f"# Daily note {date}\n\nTopic: {topic}\n\n"
-                f"(AI unavailable: {type(exc).__name__}.)")
-        source = "fallback"
+    source = "library"
+    note = ""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        try:
+            note = ask_claude(topic, date, avoid)
+            source = "ai"
+        except Exception as exc:  # bad key, rate limit, network, odd output
+            print(f"AI unavailable ({type(exc).__name__}); using built-in tip library.")
+    if not note:
+        note = library_note(day * 3 + n_today * 7, avoid)
 
     suffix = "" if n_today == 0 else f"-{n_today + 1}"
     with open(f"notes/{date}{suffix}.md", "w", encoding="utf-8") as f:
@@ -118,8 +151,7 @@ def main() -> None:
 
     title = next((l[2:].strip() for l in note.splitlines() if l.startswith("# ")), "")
     title = title.replace('"', "").replace("`", "")[:60]
-    msg = f"docs: add TIL note on {title}" if title and source == "ai" \
-        else f"chore: daily note {date}"
+    msg = f"docs: add TIL note on {title}" if title else f"chore: daily note {date}"
     with open(".commit_msg", "w", encoding="utf-8") as f:
         f.write(msg + "\n")
 
