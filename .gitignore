@@ -19,3 +19,6 @@ $RECYCLE.BIN/
 # Misc
 *.tmp
 *.bak
+
+# Workflow scratch file
+.commit_msg

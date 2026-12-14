@@ -2,19 +2,20 @@ name: Daily streak commit
 
 on:
   schedule:
-    # GitHub Actions cron always runs in UTC.
-    # "0 12 * * *" = every day at 12:00 UTC = 17:30 IST (Asia/Kolkata, UTC+05:30).
-    # Scheduled runs can be delayed by several minutes during peak load.
-    - cron: "0 12 * * *"
-  # Manual run from the Actions tab (also usable by an external cron service).
+    # GitHub Actions cron runs in UTC. IST = UTC+05:30. Four slots per day, all
+    # inside the same IST date. Each slot randomly decides whether to commit
+    # (1-3 commits/day); the last slot guarantees at least one.
+    - cron: "17 3 * * *"   # ~08:47 IST
+    - cron: "43 8 * * *"   # ~14:13 IST
+    - cron: "11 14 * * *"  # ~19:41 IST
+    - cron: "27 17 * * *"  # ~22:57 IST (safety net: commits only if none yet today)
+  # Manual run from the Actions tab (always commits).
   workflow_dispatch:
-  # Runs once automatically when this workflow file is first uploaded or edited,
-  # so you can see it work immediately without clicking anything else.
+  # Runs once automatically when this file is first uploaded or edited.
   push:
     paths:
       - ".github/workflows/daily-commit.yml"
 
-# Needed so the job can push the commit back to the repository.
 permissions:
   contents: write
 
@@ -27,19 +28,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate today's AI note and log line
+      - name: Small random delay (varies the exact minute)
+        run: sleep $((RANDOM % 900))
+
+      - name: Generate note (decides whether to commit this slot)
+        id: gen
         env:
-          # Optional secret. If missing or invalid, a plain fallback note is used.
+          # Optional secret. Without it a plain fallback note is used.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/ai_daily.py
 
       - name: Configure Git author (you, not github-actions[bot])
+        if: steps.gen.outputs.commit == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
-          # Optional overrides: Settings -> Secrets and variables -> Actions -> Variables.
-          # Add GIT_NAME / GIT_EMAIL to use your own name and verified email instead
-          # (these replace the old YOUR_NAME / YOUR_GITHUB_EMAIL placeholders).
+          # Optional overrides: repository variables GIT_NAME / GIT_EMAIL.
           CUSTOM_NAME: ${{ vars.GIT_NAME }}
           CUSTOM_EMAIL: ${{ vars.GIT_EMAIL }}
         run: |
@@ -47,8 +52,6 @@ jobs:
           if [ -n "$CUSTOM_EMAIL" ]; then
             EMAIL="$CUSTOM_EMAIL"
           else
-            # Your GitHub no-reply address is always linked to your account,
-            # so commits using it count on your contribution graph.
             ID="$(gh api "users/${OWNER}" --jq .id)"
             EMAIL="${ID}+${OWNER}@users.noreply.github.com"
           fi
@@ -56,13 +59,11 @@ jobs:
           git config user.email "$EMAIL"
 
       - name: Commit changes
+        if: steps.gen.outputs.commit == 'true'
         run: |
-          # Commit message uses today's date in IST.
-          DATE_IST="$(TZ=Asia/Kolkata date '+%Y-%m-%d')"
           git add streak.log notes/
-          git commit -m "chore: daily streak ${DATE_IST}"
+          git commit -F .commit_msg
 
       - name: Push to default branch
-        run: |
-          # The checked-out ref is the default branch for scheduled runs.
-          git push origin HEAD
+        if: steps.gen.outputs.commit == 'true'
+        run: git push origin HEAD
