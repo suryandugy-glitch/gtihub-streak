@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streak Bot</title>
+<style>
+  :root {
+    --bg1: #fdf2f8; --bg2: #eef2ff; --card: #ffffffcc; --ink: #2b2540; --muted: #7a7494;
+    --line: #ece8f7; --accent: #7c5cff; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+    --l0: #ede9f6; --l1: #c7f0d4; --l2: #86e0a3; --l3: #3fc96f; --l4: #16a34a;
+    --shadow: 0 8px 30px #7c5cff1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg1: #1a1530; --bg2: #101a33; --card: #241d3fcc; --ink: #f1eeff; --muted: #a49cc7;
+      --line: #36305a; --accent: #a78bfa; --l0: #2e2750; --l1: #1d4a35; --l2: #1f7a4a;
+      --l3: #25a65e; --l4: #4ade80; --shadow: 0 8px 30px #0006;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, var(--bg1), transparent),
+                linear-gradient(160deg, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 60px; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .bot { width: 76px; height: 76px; flex: none; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  h1 { margin: 0; font-size: 1.7rem; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: .95rem; margin-top: 2px; }
+  .pill {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--line); box-shadow: var(--shadow); font-weight: 700; font-size: .9rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+  .pill.ok .dot { background: var(--ok); animation: pulse 1.8s infinite; }
+  .pill.warn .dot { background: var(--warn); }
+  .pill.bad .dot { background: var(--bad); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 #22c55e88; } 100% { box-shadow: 0 0 0 12px #22c55e00; } }
+  .grid { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 16px 18px; box-shadow: var(--shadow); backdrop-filter: blur(6px);
+  }
+  .stat .n { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; }
+  .stat .l { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+  h2 { margin: 0 0 12px; font-size: 1.05rem; }
+  .wide { margin-top: 14px; }
+  .heat { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+  .col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; flex: 1; min-width: 13px; }
+  .cell { width: 100%; aspect-ratio: 1; border-radius: 4px; background: var(--l0); }
+  .cell.l1 { background: var(--l1); } .cell.l2 { background: var(--l2); }
+  .cell.l3 { background: var(--l3); } .cell.l4 { background: var(--l4); }
+  .cell.future { opacity: .25; }
+  .legend { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: .8rem; margin-top: 10px; }
+  .legend .cell { width: 12px; height: 12px; aspect-ratio: auto; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li.note { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  li.note:last-child { border-bottom: 0; }
+  li.note .d { color: var(--muted); font-size: .8rem; min-width: 76px; font-variant-numeric: tabular-nums; }
+  li.note a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  li.note a:hover { color: var(--accent); }
+  .slots { display: flex; gap: 10px; flex-wrap: wrap; }
+  .slot { padding: 8px 12px; border-radius: 14px; background: var(--l0); font-size: .85rem; font-weight: 700; }
+  .slot small { display: block; color: var(--muted); font-weight: 500; }
+  .empty { color: var(--muted); font-size: .9rem; }
+  footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="bot" viewBox="0 0 96 96" aria-hidden="true">
+      <line x1="48" y1="10" x2="48" y2="22" stroke="#7c5cff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="48" cy="9" r="5" fill="#ff7ab6"/>
+      <rect x="14" y="22" width="68" height="52" rx="22" fill="#7c5cff"/>
+      <rect x="22" y="30" width="52" height="36" rx="16" fill="#fff"/>
+      <circle cx="38" cy="48" r="6" fill="#2b2540"/><circle cx="58" cy="48" r="6" fill="#2b2540"/>
+      <circle cx="40" cy="46" r="2" fill="#fff"/><circle cx="60" cy="46" r="2" fill="#fff"/>
+      <path d="M40 58 Q48 64 56 58" stroke="#ff7ab6" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="28" cy="58" r="4" fill="#ffb3d6" opacity=".7"/><circle cx="68" cy="58" r="4" fill="#ffb3d6" opacity=".7"/>
+      <rect x="6" y="40" width="8" height="16" rx="4" fill="#a78bfa"/><rect x="82" y="40" width="8" height="16" rx="4" fill="#a78bfa"/>
+    </svg>
+    <div>
+      <h1>Streak Bot</h1>
+      <div class="sub" id="sub">Loading…</div>
+    </div>
+    <div class="pill" id="pill"><span class="dot"></span><span id="pilltext">Checking…</span></div>
+  </header>
+
+  <section class="grid">
+    <div class="card stat"><div class="n" id="streak">–</div><div class="l">day streak 🔥</div></div>
+    <div class="card stat"><div class="n" id="longest">–</div><div class="l">longest streak</div></div>
+    <div class="card stat"><div class="n" id="commits">–</div><div class="l">commits made</div></div>
+    <div class="card stat"><div class="n" id="notes">–</div><div class="l">notes written 📝</div></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Activity</h2>
+    <div class="heat" id="heat"></div>
+    <div class="legend">Less
+      <span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span>
+      More</div>
+  </section>
+
+  <section class="card wide">
+    <h2>Latest notes</h2>
+    <ul id="recent"><li class="empty">Nothing yet.</li></ul>
+  </section>
+
+  <section class="card wide">
+    <h2>Daily schedule (IST)</h2>
+    <div class="slots">
+      <div class="slot">8:47 AM<small>maybe</small></div>
+      <div class="slot">2:13 PM<small>maybe</small></div>
+      <div class="slot">7:41 PM<small>maybe</small></div>
+      <div class="slot">9:37 PM<small>if none yet</small></div>
+    </div>
+  </section>
+
+  <footer>
+    Made by a tiny automation, so the streak stays warm. It does not represent real coding work. 🌱<br>
+    <span id="updated"></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function ymd(d) { return d.toISOString().slice(0, 10); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+
+  function level(n) { return n <= 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n === 3 ? 3 : 4; }
+
+  function render(d) {
+    $("streak").textContent = d.streak;
+    $("longest").textContent = d.longest;
+    $("commits").textContent = d.total_commits;
+    $("notes").textContent = d.total_notes;
+
+    // Status pill from how recent the last commit is.
+    var pill = $("pill"), text = $("pilltext"), sub = $("sub");
+    if (d.last_commit) {
+      var hours = (Date.now() - new Date(d.last_commit).getTime()) / 36e5;
+      var cls = hours < 30 ? "ok" : hours < 54 ? "warn" : "bad";
+      pill.className = "pill " + cls;
+      text.textContent = cls === "ok" ? "Bot is working" : cls === "warn" ? "Taking a nap?" : "Needs a look";
+      var ago = hours < 1 ? "just now" : hours < 48 ? Math.round(hours) + "h ago" : Math.round(hours / 24) + "d ago";
+      sub.textContent = "Last commit " + ago + " · " + d.last_commit.replace("T", " ").slice(0, 16) + " IST";
+    } else {
+      pill.className = "pill warn"; text.textContent = "Waiting for first run";
+      sub.textContent = "No commits recorded yet";
+    }
+
+    // Heatmap: last 40 weeks, columns are weeks (Sunday first).
+    var today = new Date(d.today + "T00:00:00Z");
+    var start = addDays(today, -today.getUTCDay() - 39 * 7);
+    var heat = $("heat"); heat.innerHTML = "";
+    for (var w = 0; w < 40; w++) {
+      var col = document.createElement("div"); col.className = "col";
+      for (var r = 0; r < 7; r++) {
+        var day = addDays(start, w * 7 + r), key = ymd(day);
+        var cell = document.createElement("div");
+        var n = d.daily[key] || 0;
+        cell.className = "cell l" + level(n) + (day > today ? " future" : "");
+        cell.title = key + ": " + n + " commit" + (n === 1 ? "" : "s");
+        col.appendChild(cell);
+      }
+      heat.appendChild(col);
+    }
+    heat.scrollLeft = heat.scrollWidth;
+
+    // Latest notes.
+    var ul = $("recent");
+    if (d.recent && d.recent.length) {
+      ul.innerHTML = "";
+      d.recent.forEach(function (n) {
+        var li = document.createElement("li"); li.className = "note";
+        var a = document.createElement("a");
+        a.textContent = n.title;
+        a.href = "https://github.com/suryandugy-glitch/gtihub-streak/blob/main/" + n.file;
+        var dt = document.createElement("span"); dt.className = "d"; dt.textContent = n.date;
+        li.appendChild(dt); li.appendChild(a); ul.appendChild(li);
+      });
+    }
+    $("updated").textContent = "Data updated " + d.generated.replace("T", " ").slice(0, 16) + " IST";
+  }
+
+  fetch("data.json?_=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () {
+      $("sub").textContent = "Could not load data.json (open this page from GitHub Pages).";
+      $("pilltext").textContent = "No data";
+    });
+})();
+</script>
+</body>
+</html>

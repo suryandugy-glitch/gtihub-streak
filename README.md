@@ -10,6 +10,13 @@ switched on.
 > **Honest note:** this keeps the streak going but does not represent real
 > coding work.
 
+## Dashboard
+
+A cute live dashboard (streak, activity grid, latest notes, bot status) is in
+`docs/` and updates itself on every commit. To turn it on once: Settings ->
+Pages -> Source **Deploy from a branch** -> Branch `main`, folder `/docs` ->
+Save. It then lives at https://suryandugy-glitch.github.io/gtihub-streak/
+
 ## How it works
 
 - Four time slots a day (about 8:47 AM, 2:13 PM, 7:41 PM and 9:37 PM IST), each

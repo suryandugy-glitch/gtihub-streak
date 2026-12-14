@@ -47,6 +47,10 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/ai_daily.py
 
+      - name: Update dashboard data
+        if: steps.gen.outputs.commit == 'true'
+        run: python3 scripts/build_dashboard.py
+
       - name: Configure Git author (you, not github-actions[bot])
         if: steps.gen.outputs.commit == 'true'
         env:
@@ -70,7 +74,7 @@ jobs:
       - name: Commit changes
         if: steps.gen.outputs.commit == 'true'
         run: |
-          git add streak.log notes/
+          git add streak.log notes/ docs/data.json
           git commit -F .commit_msg
 
       - name: Push to default branch (with retries)
