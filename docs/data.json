@@ -1,16 +1,22 @@
 {
-  "generated": "2026-12-15T02:05:21+05:30",
-  "today": "2026-12-15",
-  "last_commit": "2026-12-15T02:05:20+05:30",
-  "streak": 1,
-  "longest": 1,
-  "total_commits": 4,
-  "days_active": 1,
-  "total_notes": 4,
+  "generated": "2026-12-16T04:41:02+05:30",
+  "today": "2026-12-16",
+  "last_commit": "2026-12-16T04:41:02+05:30",
+  "streak": 2,
+  "longest": 2,
+  "total_commits": 5,
+  "days_active": 2,
+  "total_notes": 5,
   "daily": {
-    "2026-12-15": 4
+    "2026-12-15": 4,
+    "2026-12-16": 1
   },
   "recent": [
+    {
+      "date": "2026-12-16",
+      "title": "Read query plans with EXPLAIN ANALYZE",
+      "file": "notes/2026-12-16.md"
+    },
     {
       "date": "2026-12-15",
       "title": "Daily note 2026-12-15",
