@@ -1,17 +1,23 @@
 {
-  "generated": "2026-12-16T12:31:44+05:30",
-  "today": "2026-12-16",
-  "last_commit": "2026-12-16T12:31:44+05:30",
-  "streak": 2,
-  "longest": 2,
-  "total_commits": 7,
-  "days_active": 2,
-  "total_notes": 7,
+  "generated": "2026-12-17T04:32:10+05:30",
+  "today": "2026-12-17",
+  "last_commit": "2026-12-17T04:32:10+05:30",
+  "streak": 3,
+  "longest": 3,
+  "total_commits": 8,
+  "days_active": 3,
+  "total_notes": 8,
   "daily": {
     "2026-12-15": 4,
-    "2026-12-16": 3
+    "2026-12-16": 3,
+    "2026-12-17": 1
   },
   "recent": [
+    {
+      "date": "2026-12-17",
+      "title": "Promise.all versus Promise.allSettled",
+      "file": "notes/2026-12-17.md"
+    },
     {
       "date": "2026-12-16",
       "title": "Read query plans with EXPLAIN ANALYZE",
