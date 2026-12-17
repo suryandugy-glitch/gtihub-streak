@@ -1,22 +1,27 @@
 {
-  "generated": "2026-12-17T15:31:03+05:30",
+  "generated": "2026-12-17T20:54:37+05:30",
   "today": "2026-12-17",
-  "last_commit": "2026-12-17T15:31:03+05:30",
+  "last_commit": "2026-12-17T20:54:37+05:30",
   "streak": 3,
   "longest": 3,
-  "total_commits": 9,
+  "total_commits": 10,
   "days_active": 3,
-  "total_notes": 9,
+  "total_notes": 10,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
-    "2026-12-17": 2
+    "2026-12-17": 3
   },
   "recent": [
     {
       "date": "2026-12-17",
       "title": "Promise.all versus Promise.allSettled",
       "file": "notes/2026-12-17.md"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Use pathlib instead of string paths",
+      "file": "notes/2026-12-17-3.md"
     },
     {
       "date": "2026-12-17",
@@ -47,11 +52,6 @@
       "date": "2026-12-15",
       "title": "Count things with collections.Counter",
       "file": "notes/2026-12-15-4.md"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "Stash untracked files too",
-      "file": "notes/2026-12-15-3.md"
     }
   ]
 }
