@@ -1,18 +1,24 @@
 {
-  "generated": "2026-12-17T20:54:37+05:30",
-  "today": "2026-12-17",
-  "last_commit": "2026-12-17T20:54:37+05:30",
-  "streak": 3,
-  "longest": 3,
-  "total_commits": 10,
-  "days_active": 3,
-  "total_notes": 10,
+  "generated": "2026-12-18T02:01:19+05:30",
+  "today": "2026-12-18",
+  "last_commit": "2026-12-18T02:01:19+05:30",
+  "streak": 4,
+  "longest": 4,
+  "total_commits": 11,
+  "days_active": 4,
+  "total_notes": 11,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
-    "2026-12-17": 3
+    "2026-12-17": 3,
+    "2026-12-18": 1
   },
   "recent": [
+    {
+      "date": "2026-12-18",
+      "title": "Parameterize SQL queries",
+      "file": "notes/2026-12-18.md"
+    },
     {
       "date": "2026-12-17",
       "title": "Promise.all versus Promise.allSettled",
@@ -47,11 +53,6 @@
       "date": "2026-12-15",
       "title": "Daily note 2026-12-15",
       "file": "notes/2026-12-15.md"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "Count things with collections.Counter",
-      "file": "notes/2026-12-15-4.md"
     }
   ]
 }
