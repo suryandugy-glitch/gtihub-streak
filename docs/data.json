@@ -1,22 +1,27 @@
 {
-  "generated": "2026-12-17T04:32:10+05:30",
+  "generated": "2026-12-17T15:31:03+05:30",
   "today": "2026-12-17",
-  "last_commit": "2026-12-17T04:32:10+05:30",
+  "last_commit": "2026-12-17T15:31:03+05:30",
   "streak": 3,
   "longest": 3,
-  "total_commits": 8,
+  "total_commits": 9,
   "days_active": 3,
-  "total_notes": 8,
+  "total_notes": 9,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
-    "2026-12-17": 1
+    "2026-12-17": 2
   },
   "recent": [
     {
       "date": "2026-12-17",
       "title": "Promise.all versus Promise.allSettled",
       "file": "notes/2026-12-17.md"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Undo the last commit but keep your changes",
+      "file": "notes/2026-12-17-2.md"
     },
     {
       "date": "2026-12-16",
@@ -47,11 +52,6 @@
       "date": "2026-12-15",
       "title": "Stash untracked files too",
       "file": "notes/2026-12-15-3.md"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "Daily note 2026-12-15",
-      "file": "notes/2026-12-15-2.md"
     }
   ]
 }
