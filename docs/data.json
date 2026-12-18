@@ -1,19 +1,25 @@
 {
-  "generated": "2026-12-18T20:56:32+05:30",
-  "today": "2026-12-18",
-  "last_commit": "2026-12-18T20:56:32+05:30",
-  "streak": 4,
-  "longest": 4,
-  "total_commits": 13,
-  "days_active": 4,
-  "total_notes": 13,
+  "generated": "2026-12-19T02:07:15+05:30",
+  "today": "2026-12-19",
+  "last_commit": "2026-12-19T02:07:15+05:30",
+  "streak": 5,
+  "longest": 5,
+  "total_commits": 14,
+  "days_active": 5,
+  "total_notes": 14,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
     "2026-12-17": 3,
-    "2026-12-18": 3
+    "2026-12-18": 3,
+    "2026-12-19": 1
   },
   "recent": [
+    {
+      "date": "2026-12-19",
+      "title": "Dataclasses for simple data containers",
+      "file": "notes/2026-12-19.md"
+    },
     {
       "date": "2026-12-18",
       "title": "Parameterize SQL queries",
@@ -48,11 +54,6 @@
       "date": "2026-12-16",
       "title": "Read query plans with EXPLAIN ANALYZE",
       "file": "notes/2026-12-16.md"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "Fail fast in Bash scripts",
-      "file": "notes/2026-12-16-3.md"
     }
   ]
 }
