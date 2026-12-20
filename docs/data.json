@@ -1,21 +1,27 @@
 {
-  "generated": "2026-12-20T01:19:45+05:30",
-  "today": "2026-12-20",
-  "last_commit": "2026-12-20T01:19:45+05:30",
-  "streak": 6,
-  "longest": 6,
-  "total_commits": 16,
-  "days_active": 6,
-  "total_notes": 16,
+  "generated": "2026-12-21T01:30:49+05:30",
+  "today": "2026-12-21",
+  "last_commit": "2026-12-21T01:30:49+05:30",
+  "streak": 7,
+  "longest": 7,
+  "total_commits": 17,
+  "days_active": 7,
+  "total_notes": 17,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
     "2026-12-17": 3,
     "2026-12-18": 3,
     "2026-12-19": 2,
-    "2026-12-20": 1
+    "2026-12-20": 1,
+    "2026-12-21": 1
   },
   "recent": [
+    {
+      "date": "2026-12-21",
+      "title": "Run commands in parallel with xargs",
+      "file": "notes/2026-12-21.md"
+    },
     {
       "date": "2026-12-20",
       "title": "Recover lost commits with git reflog",
@@ -50,11 +56,6 @@
       "date": "2026-12-17",
       "title": "Promise.all versus Promise.allSettled",
       "file": "notes/2026-12-17.md"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Use pathlib instead of string paths",
-      "file": "notes/2026-12-17-3.md"
     }
   ]
 }
