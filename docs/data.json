@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-21T01:30:49+05:30",
+  "generated": "2026-12-21T16:09:03+05:30",
   "today": "2026-12-21",
-  "last_commit": "2026-12-21T01:30:49+05:30",
+  "last_commit": "2026-12-21T16:09:03+05:30",
   "streak": 7,
   "longest": 7,
-  "total_commits": 17,
+  "total_commits": 18,
   "days_active": 7,
-  "total_notes": 17,
+  "total_notes": 18,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -14,13 +14,18 @@
     "2026-12-18": 3,
     "2026-12-19": 2,
     "2026-12-20": 1,
-    "2026-12-21": 1
+    "2026-12-21": 2
   },
   "recent": [
     {
       "date": "2026-12-21",
       "title": "Run commands in parallel with xargs",
       "file": "notes/2026-12-21.md"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "?? versus || in JavaScript",
+      "file": "notes/2026-12-21-2.md"
     },
     {
       "date": "2026-12-20",
@@ -51,11 +56,6 @@
       "date": "2026-12-18",
       "title": "Find a breaking commit with git bisect",
       "file": "notes/2026-12-18-2.md"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Promise.all versus Promise.allSettled",
-      "file": "notes/2026-12-17.md"
     }
   ]
 }
