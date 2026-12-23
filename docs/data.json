@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-23T02:56:32+05:30",
+  "generated": "2026-12-23T15:38:52+05:30",
   "today": "2026-12-23",
-  "last_commit": "2026-12-23T02:56:32+05:30",
+  "last_commit": "2026-12-23T15:38:51+05:30",
   "streak": 9,
   "longest": 9,
-  "total_commits": 20,
+  "total_commits": 21,
   "days_active": 9,
-  "total_notes": 20,
+  "total_notes": 21,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -16,13 +16,18 @@
     "2026-12-20": 1,
     "2026-12-21": 2,
     "2026-12-22": 1,
-    "2026-12-23": 1
+    "2026-12-23": 2
   },
   "recent": [
     {
       "date": "2026-12-23",
       "title": "Smaller images with Docker multi-stage builds",
       "file": "notes/2026-12-23.md"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Cache dependencies in CI",
+      "file": "notes/2026-12-23-2.md"
     },
     {
       "date": "2026-12-22",
@@ -53,11 +58,6 @@
       "date": "2026-12-19",
       "title": "Cache expensive calls with functools.lru_cache",
       "file": "notes/2026-12-19-2.md"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "Parameterize SQL queries",
-      "file": "notes/2026-12-18.md"
     }
   ]
 }
