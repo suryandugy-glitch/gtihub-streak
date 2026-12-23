@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-23T15:38:52+05:30",
-  "today": "2026-12-23",
-  "last_commit": "2026-12-23T15:38:51+05:30",
-  "streak": 9,
-  "longest": 9,
-  "total_commits": 21,
-  "days_active": 9,
-  "total_notes": 21,
+  "generated": "2026-12-24T02:51:35+05:30",
+  "today": "2026-12-24",
+  "last_commit": "2026-12-24T02:51:35+05:30",
+  "streak": 10,
+  "longest": 10,
+  "total_commits": 22,
+  "days_active": 10,
+  "total_notes": 22,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -16,9 +16,15 @@
     "2026-12-20": 1,
     "2026-12-21": 2,
     "2026-12-22": 1,
-    "2026-12-23": 2
+    "2026-12-23": 2,
+    "2026-12-24": 1
   },
   "recent": [
+    {
+      "date": "2026-12-24",
+      "title": "Greedy versus lazy regex",
+      "file": "notes/2026-12-24.md"
+    },
     {
       "date": "2026-12-23",
       "title": "Smaller images with Docker multi-stage builds",
@@ -53,11 +59,6 @@
       "date": "2026-12-19",
       "title": "Dataclasses for simple data containers",
       "file": "notes/2026-12-19.md"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Cache expensive calls with functools.lru_cache",
-      "file": "notes/2026-12-19-2.md"
     }
   ]
 }
