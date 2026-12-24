@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-24T02:51:35+05:30",
-  "today": "2026-12-24",
-  "last_commit": "2026-12-24T02:51:35+05:30",
-  "streak": 10,
-  "longest": 10,
-  "total_commits": 22,
-  "days_active": 10,
-  "total_notes": 22,
+  "generated": "2026-12-25T02:53:13+05:30",
+  "today": "2026-12-25",
+  "last_commit": "2026-12-25T02:53:13+05:30",
+  "streak": 11,
+  "longest": 11,
+  "total_commits": 23,
+  "days_active": 11,
+  "total_notes": 23,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -17,9 +17,15 @@
     "2026-12-21": 2,
     "2026-12-22": 1,
     "2026-12-23": 2,
-    "2026-12-24": 1
+    "2026-12-24": 1,
+    "2026-12-25": 1
   },
   "recent": [
+    {
+      "date": "2026-12-25",
+      "title": "Parameterize SQL queries",
+      "file": "notes/2026-12-25.md"
+    },
     {
       "date": "2026-12-24",
       "title": "Greedy versus lazy regex",
@@ -54,11 +60,6 @@
       "date": "2026-12-20",
       "title": "Recover lost commits with git reflog",
       "file": "notes/2026-12-20.md"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Dataclasses for simple data containers",
-      "file": "notes/2026-12-19.md"
     }
   ]
 }
