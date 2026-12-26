@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-26T02:50:20+05:30",
+  "generated": "2026-12-26T15:34:28+05:30",
   "today": "2026-12-26",
-  "last_commit": "2026-12-26T02:50:20+05:30",
+  "last_commit": "2026-12-26T15:34:28+05:30",
   "streak": 12,
   "longest": 12,
-  "total_commits": 24,
+  "total_commits": 25,
   "days_active": 12,
-  "total_notes": 24,
+  "total_notes": 25,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -19,13 +19,18 @@
     "2026-12-23": 2,
     "2026-12-24": 1,
     "2026-12-25": 1,
-    "2026-12-26": 1
+    "2026-12-26": 2
   },
   "recent": [
     {
       "date": "2026-12-26",
       "title": "Dataclasses for simple data containers",
       "file": "notes/2026-12-26.md"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Cache expensive calls with functools.lru_cache",
+      "file": "notes/2026-12-26-2.md"
     },
     {
       "date": "2026-12-25",
@@ -56,11 +61,6 @@
       "date": "2026-12-21",
       "title": "Run commands in parallel with xargs",
       "file": "notes/2026-12-21.md"
-    },
-    {
-      "date": "2026-12-21",
-      "title": "?? versus || in JavaScript",
-      "file": "notes/2026-12-21-2.md"
     }
   ]
 }
