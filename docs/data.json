@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-27T01:42:39+05:30",
+  "generated": "2026-12-27T15:54:44+05:30",
   "today": "2026-12-27",
-  "last_commit": "2026-12-27T01:42:39+05:30",
+  "last_commit": "2026-12-27T15:54:44+05:30",
   "streak": 13,
   "longest": 13,
-  "total_commits": 26,
+  "total_commits": 27,
   "days_active": 13,
-  "total_notes": 26,
+  "total_notes": 27,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -20,13 +20,18 @@
     "2026-12-24": 1,
     "2026-12-25": 1,
     "2026-12-26": 2,
-    "2026-12-27": 1
+    "2026-12-27": 2
   },
   "recent": [
     {
       "date": "2026-12-27",
       "title": "Recover lost commits with git reflog",
       "file": "notes/2026-12-27.md"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Latest row per group with ROW_NUMBER()",
+      "file": "notes/2026-12-27-2.md"
     },
     {
       "date": "2026-12-26",
@@ -57,11 +62,6 @@
       "date": "2026-12-23",
       "title": "Cache dependencies in CI",
       "file": "notes/2026-12-23-2.md"
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Latest row per group with ROW_NUMBER()",
-      "file": "notes/2026-12-22.md"
     }
   ]
 }
