@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-28T02:03:40+05:30",
+  "generated": "2026-12-28T17:07:32+05:30",
   "today": "2026-12-28",
-  "last_commit": "2026-12-28T02:03:40+05:30",
+  "last_commit": "2026-12-28T17:07:32+05:30",
   "streak": 14,
   "longest": 14,
-  "total_commits": 29,
+  "total_commits": 30,
   "days_active": 14,
-  "total_notes": 29,
+  "total_notes": 30,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -21,13 +21,18 @@
     "2026-12-25": 1,
     "2026-12-26": 2,
     "2026-12-27": 3,
-    "2026-12-28": 1
+    "2026-12-28": 2
   },
   "recent": [
     {
       "date": "2026-12-28",
       "title": "Count things with collections.Counter",
       "file": "notes/2026-12-28.md"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "?? versus || in JavaScript",
+      "file": "notes/2026-12-28-2.md"
     },
     {
       "date": "2026-12-27",
@@ -58,11 +63,6 @@
       "date": "2026-12-25",
       "title": "Parameterize SQL queries",
       "file": "notes/2026-12-25.md"
-    },
-    {
-      "date": "2026-12-24",
-      "title": "Greedy versus lazy regex",
-      "file": "notes/2026-12-24.md"
     }
   ]
 }
