@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-29T05:16:36+05:30",
+  "generated": "2026-12-29T16:30:44+05:30",
   "today": "2026-12-29",
-  "last_commit": "2026-12-29T05:16:36+05:30",
+  "last_commit": "2026-12-29T16:30:44+05:30",
   "streak": 15,
   "longest": 15,
-  "total_commits": 32,
+  "total_commits": 33,
   "days_active": 15,
-  "total_notes": 32,
+  "total_notes": 33,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -22,13 +22,18 @@
     "2026-12-26": 2,
     "2026-12-27": 3,
     "2026-12-28": 2,
-    "2026-12-29": 2
+    "2026-12-29": 3
   },
   "recent": [
     {
       "date": "2026-12-29",
       "title": "Parametrize tests with pytest",
       "file": "notes/2026-12-29.md"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Read query plans with EXPLAIN ANALYZE",
+      "file": "notes/2026-12-29-3.md"
     },
     {
       "date": "2026-12-29",
@@ -59,11 +64,6 @@
       "date": "2026-12-27",
       "title": "Latest row per group with ROW_NUMBER()",
       "file": "notes/2026-12-27-2.md"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Dataclasses for simple data containers",
-      "file": "notes/2026-12-26.md"
     }
   ]
 }
