@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-30T02:47:49+05:30",
+  "generated": "2026-12-30T22:09:35+05:30",
   "today": "2026-12-30",
-  "last_commit": "2026-12-30T02:47:49+05:30",
+  "last_commit": "2026-12-30T22:09:35+05:30",
   "streak": 16,
   "longest": 16,
-  "total_commits": 34,
+  "total_commits": 35,
   "days_active": 16,
-  "total_notes": 34,
+  "total_notes": 35,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -23,13 +23,18 @@
     "2026-12-27": 3,
     "2026-12-28": 2,
     "2026-12-29": 3,
-    "2026-12-30": 1
+    "2026-12-30": 2
   },
   "recent": [
     {
       "date": "2026-12-30",
       "title": "Undo the last commit but keep your changes",
       "file": "notes/2026-12-30.md"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Use pathlib instead of string paths",
+      "file": "notes/2026-12-30-2.md"
     },
     {
       "date": "2026-12-29",
@@ -60,11 +65,6 @@
       "date": "2026-12-27",
       "title": "Recover lost commits with git reflog",
       "file": "notes/2026-12-27.md"
-    },
-    {
-      "date": "2026-12-27",
-      "title": "Stash untracked files too",
-      "file": "notes/2026-12-27-3.md"
     }
   ]
 }
