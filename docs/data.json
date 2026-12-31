@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-31T16:31:32+05:30",
-  "today": "2026-12-31",
-  "last_commit": "2026-12-31T16:31:32+05:30",
-  "streak": 17,
-  "longest": 17,
-  "total_commits": 37,
-  "days_active": 17,
-  "total_notes": 37,
+  "generated": "2027-01-01T03:25:00+05:30",
+  "today": "2027-01-01",
+  "last_commit": "2027-01-01T03:25:00+05:30",
+  "streak": 18,
+  "longest": 18,
+  "total_commits": 38,
+  "days_active": 18,
+  "total_notes": 38,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -24,9 +24,15 @@
     "2026-12-28": 2,
     "2026-12-29": 3,
     "2026-12-30": 2,
-    "2026-12-31": 2
+    "2026-12-31": 2,
+    "2027-01-01": 1
   },
   "recent": [
+    {
+      "date": "2027-01-01",
+      "title": "Idempotent HTTP methods",
+      "file": "notes/2027-01-01.md"
+    },
     {
       "date": "2026-12-31",
       "title": "Promise.all versus Promise.allSettled",
@@ -61,11 +67,6 @@
       "date": "2026-12-29",
       "title": "Fail fast in Bash scripts",
       "file": "notes/2026-12-29-2.md"
-    },
-    {
-      "date": "2026-12-28",
-      "title": "Count things with collections.Counter",
-      "file": "notes/2026-12-28.md"
     }
   ]
 }
