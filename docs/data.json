@@ -1,12 +1,12 @@
 {
-  "generated": "2027-01-02T03:36:49+05:30",
+  "generated": "2027-01-02T21:27:36+05:30",
   "today": "2027-01-02",
-  "last_commit": "2027-01-02T03:36:49+05:30",
+  "last_commit": "2027-01-02T21:27:36+05:30",
   "streak": 19,
   "longest": 19,
-  "total_commits": 39,
+  "total_commits": 40,
   "days_active": 19,
-  "total_notes": 39,
+  "total_notes": 40,
   "daily": {
     "2026-12-15": 4,
     "2026-12-16": 3,
@@ -26,13 +26,18 @@
     "2026-12-30": 2,
     "2026-12-31": 2,
     "2027-01-01": 1,
-    "2027-01-02": 1
+    "2027-01-02": 2
   },
   "recent": [
     {
       "date": "2027-01-02",
       "title": "Run commands in parallel with xargs",
       "file": "notes/2027-01-02.md"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "?? versus || in JavaScript",
+      "file": "notes/2027-01-02-2.md"
     },
     {
       "date": "2027-01-01",
@@ -63,11 +68,6 @@
       "date": "2026-12-29",
       "title": "Parametrize tests with pytest",
       "file": "notes/2026-12-29.md"
-    },
-    {
-      "date": "2026-12-29",
-      "title": "Read query plans with EXPLAIN ANALYZE",
-      "file": "notes/2026-12-29-3.md"
     }
   ]
 }
